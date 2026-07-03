@@ -1,16 +1,18 @@
 plugins {
     id 'com.android.application'
+    id 'org.jetbrains.kotlin.plugin.compose'
 }
 
 android {
-    compileSdkVersion 34
+    namespace = 'com.elep.focuslab'
+    compileSdk = 37
 
     defaultConfig {
-        applicationId "dev.haocong.focuslab"
-        minSdkVersion 23
-        targetSdkVersion 34
-        versionCode 1
-        versionName "1.0.0"
+        applicationId "dev.holtchas.focuslab"
+        minSdk = 23
+        targetSdk = 34
+        versionCode = 1
+        versionName = "1.0.0"
     }
 
     buildTypes {
@@ -21,7 +23,21 @@ android {
     }
 
     compileOptions {
-        sourceCompatibility JavaVersion.VERSION_1_8
-        targetCompatibility JavaVersion.VERSION_1_8
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
     }
+
+    buildFeatures {
+        compose = true
+    }
+
+}
+
+dependencies {
+    implementation project(':focus-trail')
+    implementation project(':focus-trail-compose')
+    implementation platform('androidx.compose:compose-bom:2026.05.01')
+    implementation 'androidx.activity:activity-compose:1.13.0'
+    implementation 'androidx.compose.foundation:foundation'
+    implementation 'androidx.compose.ui:ui'
 }

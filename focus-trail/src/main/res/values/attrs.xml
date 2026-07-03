@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <attr name="focusTrailClipRadius" format="dimension" />
+
+    <declare-styleable name="FocusTrailLayout">
+        <attr name="focusTrailShape" format="enum">
+            <enum name="roundRect" value="0" />
+            <enum name="circle" value="1" />
+        </attr>
+        <attr name="focusTrailDuration" format="integer" />
+        <attr name="focusTrailStartDelay" format="integer" />
+        <attr name="focusTrailCornerRadius" format="dimension" />
+        <attr name="focusTrailPadding" format="dimension" />
+        <attr name="focusTrailBorderWidth" format="dimension" />
+        <attr name="focusTrailStaticBorderWidth" format="dimension" />
+        <attr name="focusTrailGlowWidth" format="dimension" />
+        <attr name="focusTrailStaticColor" format="color" />
+        <attr name="focusTrailColor" format="color" />
+        <attr name="focusTrailBaseAlpha" format="integer" />
+        <attr name="focusTrailGlowAlpha" format="integer" />
+        <attr name="focusTrailHighlightAlpha" format="integer" />
+        <attr name="focusTrailLengthRatio" format="float" />
+        <attr name="focusTrailMinLength" format="dimension" />
+        <attr name="focusTrailSegmentCount" format="integer" />
+        <attr name="focusTrailScale" format="float" />
+        <attr name="focusTrailAutoStart" format="boolean" />
+        <attr name="focusTrailUseOverlayEffect" format="boolean" />
+        <attr name="focusTrailAutoRaiseZ" format="boolean" />
+        <attr name="focusTrailDisableAncestorClipping" format="boolean" />
+        <attr name="focusTrailDrawInnerTrail" format="boolean" />
+        <attr name="focusTrailDrawOppositeTrail" format="boolean" />
+    </declare-styleable>
+
+    <declare-styleable name="FocusTrailRoundedFrameLayout">
+        <attr name="focusTrailClipRadius" />
+    </declare-styleable>
+
+    <declare-styleable name="FocusTrailRoundedImageView">
+        <attr name="focusTrailClipRadius" />
+    </declare-styleable>
+</resources>

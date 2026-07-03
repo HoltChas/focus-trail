@@ -1,0 +1,61 @@
+plugins {
+    id 'com.android.library'
+    id 'maven-publish'
+}
+
+android {
+    namespace = 'dev.holtchas.focustrail'
+    compileSdk = 37
+
+    defaultConfig {
+        minSdk = 23
+        targetSdk = 37
+        consumerProguardFiles 'consumer-rules.pro'
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    publishing {
+        singleVariant('release') {
+            withSourcesJar()
+        }
+    }
+}
+
+afterEvaluate {
+    publishing {
+        publications {
+            release(MavenPublication) {
+                from components.release
+                groupId = 'dev.holtchas'
+                artifactId = 'focus-trail'
+                version = '0.2.0'
+                pom {
+                    name = 'Focus Trail'
+                    description = 'Android TV focus highlight effects for View-based UIs.'
+                    url = 'https://github.com/holtchas/focus-trail'
+                    licenses {
+                        license {
+                            name = 'MIT License'
+                            url = 'https://opensource.org/license/mit'
+                        }
+                    }
+                    developers {
+                        developer {
+                            id = 'holtchas'
+                            name = 'Holt Chas'
+                        }
+                    }
+                    scm {
+                        connection = 'scm:git:git://github.com/holtchas/focus-trail.git'
+                        developerConnection = 'scm:git:ssh://github.com/holtchas/focus-trail.git'
+                        url = 'https://github.com/holtchas/focus-trail'
+                    }
+                }
+            }
+        }
+    }
+}
